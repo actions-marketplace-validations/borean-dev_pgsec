@@ -1,0 +1,18 @@
+{
+  "name": "pgsec",
+  "version": "1.0.0",
+  "description": "Audit PostgreSQL pg_hba.conf, postgresql.conf, and SQL roles in CI against CIS security checks.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://pgsec.borean.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/borean-dev/pgsec.git"
+  },
+  "bin": {
+    "pgsec": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "bun test"
+  }
+}

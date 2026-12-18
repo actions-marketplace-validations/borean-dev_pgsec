@@ -1,0 +1,27 @@
+name: PGSec PostgreSQL Security Gate
+description: "Audit PostgreSQL pg_hba.conf, postgresql.conf, and SQL roles in CI against CIS security checks."
+branding: { icon: database, color: blue }
+inputs:
+  files:
+    description: One configuration or SQL file path per line, relative to the workspace
+    required: false
+    default: |
+      pg_hba.conf
+      postgresql.conf
+  fail-on:
+    description: Minimum failing severity (medium, high, critical or none)
+    default: high
+runs:
+  using: composite
+  steps:
+    - uses: oven-sh/setup-bun@v2
+    - shell: bash
+      env:
+        FILES: ${{ inputs.files }}
+        FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        paths=()
+        while IFS= read -r path; do
+          if [[ -n "$path" ]]; then paths+=("$path"); fi
+        done <<< "$FILES"
+        (cd "$GITHUB_ACTION_PATH" && bun --no-env-file src/cli.ts check --root "$GITHUB_WORKSPACE" --format github --fail-on "$FAIL_ON" -- "${paths[@]}")
